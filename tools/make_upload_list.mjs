@@ -15,7 +15,7 @@ const argv = process.argv.slice(2);
 const opt = (k, d) => { const i = argv.indexOf('--' + k); return i < 0 ? d : argv[i + 1]; };
 const DIR = path.resolve(opt('dir', 'F:\\ai-tactical-arena-video\\full_replays'));
 const MAIN_URL = opt('main-url', '（主影片網址：上架後填入）');
-const REPO = 'https://github.com/matt9688-cmyk/ai-tactical-arena';
+const REPO = 'https://github.com/aandi-soundlight/ai-tactical-arena';
 
 // ---------- 讀 CSV（含 BOM、雙引號欄位） ----------
 function parseCsv(text) {

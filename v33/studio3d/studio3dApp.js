@@ -5,6 +5,7 @@ import { StudioAudio3D, computeBgmTier, countAliveMobileUnits } from '/v3/studio
 import { encodeGif } from '/v3/studio/gifEncoder.js';
 import { analyzeReplay } from '/v33/studio/highlightAnalyzerV31.js';
 import { StudioRenderer3D } from '/v3/studio3d/renderer3d.js';
+import { TOD_LABEL, applyTimeOfDay, pickTimeOfDay } from './timeOfDay.js';
 
 const canvas = document.getElementById('studioCanvas');
 const renderer = new StudioRenderer3D(canvas);
@@ -28,6 +29,18 @@ const camModeSelect = document.getElementById('camModeSelect');
 const btnResetCam = document.getElementById('btnResetCam');
 const speedSelect = document.getElementById('speedSelect');
 const viewSelect = document.getElementById('viewSelect');
+const todSelect = document.getElementById('todSelect');
+const todParam = new URLSearchParams(window.location.search).get('tod');
+if (todParam && [...todSelect.options].some((o) => o.value === todParam)) todSelect.value = todParam;
+
+function syncTimeOfDay() {
+  if (!replayData) return;
+  const name = todSelect.value === 'auto' ? pickTimeOfDay(replayData) : todSelect.value;
+  applyTimeOfDay(renderer, name);
+  todSelect.options[0].textContent = `時段：依場次（${TOD_LABEL[pickTimeOfDay(replayData)]}）`;
+  renderCurrentFrame('1x');
+}
+todSelect.addEventListener('change', syncTimeOfDay);
 const chkAudio = document.getElementById('chkAudio');
 const bgmStyleSelect = document.getElementById('bgmStyleSelect');
 const volumeSlider = document.getElementById('volumeSlider');
@@ -164,6 +177,7 @@ function loadReplay(replay, sourceTag = '') {
   studioStatus.textContent = `${tagTxt}已載入：${engine.map.nameZh}｜${analysis.highlights.length} 段高光${scoreSummary}`;
   exportStatus.textContent = `3D 就緒（偵測到 ${analysis.highlights.length} 個高光區間）`;
   renderCurrentFrame('1x');
+  syncTimeOfDay();
   startLoop();
 }
 

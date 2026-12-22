@@ -18,7 +18,7 @@
 需要 [Node.js](https://nodejs.org) 22 以上。
 
 ```bash
-git clone https://github.com/matt9688-cmyk/ai-tactical-arena.git
+git clone https://github.com/aandi-soundlight/ai-tactical-arena.git
 cd ai-tactical-arena
 ```
 
